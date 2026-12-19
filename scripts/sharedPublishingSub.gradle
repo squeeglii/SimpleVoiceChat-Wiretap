@@ -1,0 +1,23 @@
+print("Publishing init disabled in gradle.properties.")
+
+tasks.register('curseforge') {
+    group = 'upload'
+
+    doLast {
+        throw new GradleException("Publishing init has been disabled in gradle.properties so Curseforge publishing is not available.")
+    }
+}
+
+tasks.register('modrinth') {
+    group = 'upload'
+    doLast {
+        throw new GradleException('Publishing init has been disabled in gradle.properties so Modrinth publishing is not available.')
+    }
+}
+
+tasks.register('modrinthSyncBody') {
+    group = 'upload'
+    doLast {
+        throw new GradleException('Publishing init has been disabled in gradle.properties so Modrinth authoring is not available.')
+    }
+}

@@ -1,0 +1,119 @@
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+loom {
+    accessWidenerPath = project(":common").loom.accessWidenerPath
+
+    runs {
+        client {
+            client()
+            setRunDirectory(file("run/fabric/client"))
+            setProgramArguments(['--username', "SVC-Dev.${new Random().nextInt(1000)}"])
+            setGenerateRunConfig(true)
+        }
+
+        server {
+            server()
+            setRunDirectory(file("run/fabric/server"))
+            setProgramArguments(["--nogui"])
+            setGenerateRunConfig(true)
+        }
+    }
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    bundle {  // Don't use shadow from the shadow plugin since it *excludes* files.
+        canBeResolved = true
+        canBeConsumed = false
+    }
+
+    compileOnly.extendsFrom common
+    runtimeOnly.extendsFrom common
+    developmentFabric.extendsFrom common
+}
+
+Set<String> fabricApiModules = [
+        'fabric-api-base',
+        'fabric-command-api-v2',
+        'fabric-networking-api-v1',
+        'fabric-lifecycle-events-v1',
+        'fabric-resource-loader-v1',
+]
+
+// Prevents transitive dependencies breaking build with newer fabricapi versions.
+// There's some pollution somewhere with 26.1.2 being labelled as 26.1 in the runtime deps.
+// This shouldn't be a problem in a prod environment, but this hack fixes the dev env.
+configurations.configureEach {
+    resolutionStrategy {
+        fabricApiModules.forEach {
+            var moduleMapping = fabricApi.module(it, fabric_api_version)
+            force("${moduleMapping.getGroup()}:${moduleMapping.getName()}:${moduleMapping.getVersion()}")
+        }
+    }
+}
+
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+
+    fabricApiModules.forEach {
+        include(implementation(fabricApi.module(it, fabric_api_version)))
+    }
+
+    runtimeOnly "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    runtimeOnly "maven.modrinth:simple-voice-chat:fabric-${voicechat_mod_version}"
+    runtimeOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}:fabric-stub"
+
+    implementation "de.maxhenkel.configbuilder:configbuilder:${configbuilder_version}"
+    bundle "de.maxhenkel.configbuilder:configbuilder:${configbuilder_version}"
+
+    // Optional, dev env.
+    runtimeOnly ("com.terraformersmc:modmenu:${modmenu_version}") {
+        exclude group: "net.fabricmc.fabric-api"
+    }
+
+    // Multi-loader -- common module embed.
+    common(project(path: ":common")) { transitive false }
+    bundle(project(path: ":common", configuration: "transformProductionFabric"))
+}
+
+jar {
+    archiveClassifier.set("dev")
+}
+
+sourcesJar {
+    def commonSources = project(":common").sourcesJar
+    dependsOn commonSources
+    from commonSources.archiveFile.map { zipTree(it) }
+}
+
+shadowJar {
+    dependsOn jar
+    exclude "neoforge.mods.toml"
+    exclude "architectury.common.json"
+
+    configurations = [project.configurations.bundle]
+    archiveClassifier.set("release")
+
+    relocate 'de.maxhenkel.configbuilder', "de.maxhenkel.${mod_id}.configbuilder"
+}
+
+assemble.dependsOn shadowJar
+
+configurations {
+    apiElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(shadowJar)
+    }
+    runtimeElements {
+        outgoing.artifacts.clear()
+        outgoing.artifact(shadowJar)
+    }
+}
