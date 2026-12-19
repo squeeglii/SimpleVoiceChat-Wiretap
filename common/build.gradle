@@ -4,6 +4,8 @@ architectury {
 
 loom {
     accessWidenerPath = file("src/main/resources/wiretap.accesswidener")
+
+    runs {}
 }
 
 configurations {

@@ -11,9 +11,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
@@ -23,20 +24,13 @@ public class WiretapCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ctx, Commands.CommandSelection environment) {
         LiteralArgumentBuilder<CommandSourceStack> literalBuilder = Commands.literal("wiretap")
-                .requires(source -> {
-                    Optional<Permission> optMinPermissionLevel = Wiretap.SERVER_CONFIG.getMinimumPermission();
-
-                    return optMinPermissionLevel.isPresent()
-                            ? source.permissions().hasPermission(optMinPermissionLevel.get())
-                            : true; // level == 0, always accept.
-                } );
+                .requires(new PermissionProviderCheck<>(Wiretap.SERVER_CONFIG.getMinimumPermissionCheck()));
 
         literalBuilder.then(
                 Commands.literal("items")
-                        .requires(CommandSourceStack::isPlayer)
                         .executes(WiretapCommands::runWithoutRange)
                         .then(
-                                Commands.argument("speaker_radius", FloatArgumentType.floatArg(0.0f))
+                                Commands.argument("speaker_radius", FloatArgument.floatArg(0.0f))
                                         .executes(WiretapCommands::runWithRange)
                         )
                         .then(
@@ -57,7 +51,7 @@ public class WiretapCommands {
 
     public static int runWithRange(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
-        float range = FloatArgumentType.getFloat(context, "speaker_radius");
+        float range = FloatArgument.getFloat(context, "speaker_radius");
 
         return WiretapCommands.processCommand(player, range);
     }

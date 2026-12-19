@@ -9,14 +9,14 @@ loom {
     runs {
         client {
             client()
-            setRunDirectory(file("run/neoforge/client"))
+            setRunDirectory(project.rootProject.file("run/neoforge/client"))
             setProgramArguments(['--username', "SVC-Dev.${new Random().nextInt(1000)}"])
             setGenerateRunConfig(true)
         }
 
         server {
             server()
-            setRunDirectory(file("run/neoforge/server"))
+            setRunDirectory(project.rootProject.file("run/neoforge/server"))
             setProgramArguments(["--nogui"])
             setGenerateRunConfig(true)
         }

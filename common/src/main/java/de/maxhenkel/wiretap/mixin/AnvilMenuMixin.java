@@ -36,8 +36,10 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
         super(menuType, i, inventory, containerLevelAccess, itemCombinerMenuSlotDefinition);
     }
 
-    @Inject(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ResultContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V", ordinal = 4, shift = At.Shift.AFTER))
-    public void createResult(CallbackInfo ci, @Local(ordinal = 0) ItemStack itemStack) {
+    // Fabric/Vanilla: createResult
+    // Neoforge: createResultInternal -- vanilla logic has been moved there.
+    @Inject(method = {"createResult", "createResultInternal"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AnvilMenu;broadcastChanges()V", shift = At.Shift.NONE))
+    public void createResult(CallbackInfo ci, @Local(name = "input") ItemStack itemStack) {
         if (!Wiretap.SERVER_CONFIG.anvilCrafting.get()) {
             return;
         }
