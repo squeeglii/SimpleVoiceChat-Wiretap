@@ -12,7 +12,7 @@ apply plugin: "com.modrinth.minotaur"
 apply plugin: "net.darkhax.curseforgegradle"
 
 // If this script is breaking your environment, turn off "skip-publishing-init" in the root gradle.properties
-print("Defining publishing remotes")
+println("Defining publishing remotes...")
 
 // Qualified reference so it can be conditionally imported. -- do not remove notice, Intellij complains.
 tasks.register('curseforge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {

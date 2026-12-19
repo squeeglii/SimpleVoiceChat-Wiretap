@@ -1,4 +1,4 @@
-print("Publishing init disabled in gradle.properties.")
+println("Publishing init disabled in gradle.properties.")
 
 tasks.register('curseforge') {
     group = 'upload'
