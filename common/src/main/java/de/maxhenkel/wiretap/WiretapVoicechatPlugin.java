@@ -1,15 +1,12 @@
 package de.maxhenkel.wiretap;
 
-import de.maxhenkel.voicechat.api.VoicechatApi;
-import de.maxhenkel.voicechat.api.VoicechatPlugin;
-import de.maxhenkel.voicechat.api.VoicechatServerApi;
-import de.maxhenkel.voicechat.api.VolumeCategory;
+import de.maxhenkel.voicechat.api.*;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
 import de.maxhenkel.voicechat.api.events.VoicechatServerStartedEvent;
 import de.maxhenkel.wiretap.wiretap.WiretapManager;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.net.URL;
@@ -17,6 +14,7 @@ import java.util.Enumeration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+@ForgeVoicechatPlugin
 public class WiretapVoicechatPlugin implements VoicechatPlugin {
 
     public static String WIRETAP_CATEGORY = "wiretap";
@@ -72,7 +70,6 @@ public class WiretapVoicechatPlugin implements VoicechatPlugin {
         voicechatServerApi.registerVolumeCategory(wiretaps);
     }
 
-    @Nullable
     private int[][] getIcon(String path) {
         try {
             Enumeration<URL> resources = WiretapVoicechatPlugin.class.getClassLoader().getResources(path);
