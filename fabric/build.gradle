@@ -58,6 +58,10 @@ configurations.configureEach {
     }
 }
 
+repositories {
+    maven { url "https://maven.terraformersmc.com/releases/" }
+}
+
 
 dependencies {
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
