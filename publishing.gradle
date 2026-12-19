@@ -3,10 +3,10 @@ import org.codehaus.groovy.runtime.MethodClosure
 import java.util.regex.Pattern
 
 static String getModrinthToken(Project project) {
-    File file = new File(project.getRootDir(), "modrinth_token.txt")
+    File file = new File(project.getRootDir(), "modrinth_creds.txt")
 
     if(file.isDirectory() || !file.exists()) {
-        System.err.println("Unable to find a Modrinth token! (Add a modrinth_token.txt to root project dir)")
+        System.err.println("Unable to find a Modrinth token! (Add a modrinth_creds.txt to root project dir)")
         return ""
     }
 
@@ -21,10 +21,10 @@ static String getModrinthToken(Project project) {
 }
 
 static String getCurseToken(Project project) {
-    File file = new File(project.getRootDir(), "curseforge_api_key.txt")
+    File file = new File(project.getRootDir(), "curse_creds.txt")
 
     if(file.isDirectory() || !file.exists()) {
-        System.err.println("Unable to find a CurseForge token! (Add a curseforge_api_key.txt to root project dir)")
+        System.err.println("Unable to find a CurseForge token! (Add a curse_creds.txt to root project dir)")
         return ""
     }
 

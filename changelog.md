@@ -1,3 +1,6 @@
+**Changelog (1.4.0) - 26.4+**
+- Neoforge & 26.4 support
+
 **Changelog (1.3.1) - 26.1+**
 
 - Custom Data on playerheads is no longer wiped.

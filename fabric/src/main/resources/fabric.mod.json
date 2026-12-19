@@ -1,0 +1,35 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_title}",
+    "description": "Adds microphones & speakers to simple voice chat.",
+    "authors": [
+        "Max Henkel",
+        "Will Scully"
+    ],
+    "contact": {
+        "discord": "https://discord.gg/94c45XagEH"
+    },
+    "license": "All Rights Reserved",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "de.maxhenkel.wiretap.fabric.WiretapFabric"
+        ],
+        "voicechat": [
+            "de.maxhenkel.wiretap.WiretapVoicechatPlugin"
+        ]
+    },
+    "mixins": [
+        "wiretap.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "minecraft": ">=${minecraft_dependency}",
+        "voicechat_api": ">=${voicechat_api_version}"
+    },
+    "breaks": {
+        "fabric-api": "<${fabric_api_version}"
+    }
+}
